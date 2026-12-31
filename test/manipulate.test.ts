@@ -327,6 +327,14 @@ describe('units on a wall clock that repeats', () => {
     expect(getString(secondPass, STAMP)).toBe('2009-11-01 01:00:00.000');
   });
 
+  it.each(['day', 'week', 'month', 'quarter', 'year'])(
+    'keeps the second occurrence when shifting by zero %ss',
+    (unit) => {
+      expect(add(secondPass, 0, unit)).toEqual(secondPass);
+      expect(subtract(secondPass, 0, unit)).toEqual(secondPass);
+    },
+  );
+
   it.each([
     ['2009-11-01T05:00:00.000Z', 'first pass, on the hour'],
     ['2009-11-01T05:59:59.999Z', 'first pass, last millisecond'],

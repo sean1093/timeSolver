@@ -99,9 +99,10 @@ describe('between calendar month, quarter and year', () => {
     expect(between(new Date(2020, 0, 16), new Date(2020, 0, 1), 'month')).toBeCloseTo(-15 / 31, 10);
   });
 
-  it('returns zero for identical instants', () => {
-    const stamp = new Date(2020, 5, 15, 12, 30);
-
+  it.each([
+    new Date(2020, 5, 15, 12, 30),
+    new Date('2024-11-03T01:30:00-05:00'), // The second 01:30 in New York.
+  ])('returns zero for identical instants: %s', (stamp) => {
     expect(between(stamp, stamp, 'month')).toBe(0);
     expect(between(stamp, stamp, 'day')).toBe(0);
   });
