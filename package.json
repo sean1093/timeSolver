@@ -106,7 +106,7 @@
     "fast-check": "^4.9.0",
     "publint": "^0.3.14",
     "size-limit": "^13.0.3",
-    "tsup": "^8.5.0",
+    "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.11"
   }
