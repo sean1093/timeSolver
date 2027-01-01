@@ -34,12 +34,18 @@ import {
  * interrupted when one does not exist.
  */
 export function shiftMonths(date: Date, months: number): Date {
+  const shifted = new Date(date.getTime());
+  // Reapplying the same local fields can pick the earlier of two identical
+  // wall times. A zero-month anchor for between() must keep the exact instant.
+  if (months === 0) {
+    return shifted;
+  }
+
   const targetMonth = date.getMonth() + months;
   const year = date.getFullYear() + Math.floor(targetMonth / MONTHS_PER_UNIT.year);
   // Remainder of a negative month index is negative, so it is folded forward.
   const month =
     ((targetMonth % MONTHS_PER_UNIT.year) + MONTHS_PER_UNIT.year) % MONTHS_PER_UNIT.year;
-  const shifted = new Date(date.getTime());
 
   // No guard for a target outside the range: `setFullYear` yields the Invalid
   // Date, which is what `add` reports on. A year of 1e17 is still an integer,
@@ -118,6 +124,10 @@ export function add(date: DateInput, amount = 0, unit?: UnitInput): Date {
   requireWholeAmount(amount, resolved);
 
   if (resolved === 'day' || resolved === 'week') {
+    // As in shiftMonths, avoid resolving a repeated wall time a second time.
+    if (amount === 0) {
+      return target;
+    }
     target.setDate(target.getDate() + amount * (resolved === 'week' ? DAYS_PER_WEEK : 1));
     return requireRepresentable(target, amount, resolved);
   }
